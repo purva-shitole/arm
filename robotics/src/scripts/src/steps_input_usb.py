@@ -3,42 +3,35 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 import serial
+import time
 
-arduino_data = serial.Serial('/dev/ttyUSB0',9600)
+arduino_data=serial.Serial('/dev/ttyUSB0',115200,timeout=1)
+time.sleep(2) 
+print("ESP32 is ready")
 
 class LedNode(Node):
     def __init__(self):
         super().__init__('led_node')
         self.sub = self.create_subscription(String,'led_control',self.led_control_callback,10)
         self.get_logger().info('led_node has been initialized')
-        self.delta_cmd=[[-0.15, 0.225, 0.1,0.0],
-                        [-0.2, 0.3, 0.1,0.0],
-                        [-0.15, 0.225, 0.1,0.0],
-                        [-0.2, 0.3, 0.1,0.0],
-                        [-0.15, 0.225, 0.1,0.0],
-                        [-0.2, 0.3, 0.1,0.0]]
-        self.step=0.017904931097838226
-        self.steps=[]
+        self.delta_cmd=[6.283185307179586]
+        self.step=0.03141592653589793
 
     def led_control_callback(self,msg):
         self.get_logger().info('sending command: "%s"' % msg.data)
+        self.steps=[]
         for i in range(len(self.delta_cmd)):
-            self.delta_cmd.data=self.delta_cmd[i]
-            self.i=self.delta_cmd.data[0]/self.step
-            self.j=self.delta_cmd.data[1]/self.step
-            self.k=self.delta_cmd.data[2]/self.step
-            self.l=self.delta_cmd.data[3]/self.step
+            self.delta_cmd_=self.delta_cmd[i]
+            self.j=int(round(self.delta_cmd_/self.step))
                 
-            m=[self.i,self.j,self.k,self.l]
+            m=self.j
             self.steps.append(m)
 
-        while True:
-            mycmd = self.steps
+        if self.steps:
+            mycmd=str(self.steps[0])+'\n'
             arduino_data.write(mycmd.encode())
+            self.get_logger().info(f'Successfully sent step target to ESP32:{mycmd}')
 
-        
-        
-                
 
 
 def main(args=None):
