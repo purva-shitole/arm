@@ -11,7 +11,7 @@ class IRPublisher(Node):
     def __init__(self):
         super().__init__('ir_publisher')
         self.publisher_ = self.create_publisher(String,'/ir_sensor',10)
-        self.serial_port = serial.Serial('/dev/ttyUSB0',9600,timeout=1)
+        self.serial_port = serial.Serial('/dev/ttyUSB0',115200,timeout=1)
         time.sleep(2) 
         self.serial_port.reset_input_buffer()
         self.timer = self.create_timer(0.1,self.read_sensor)

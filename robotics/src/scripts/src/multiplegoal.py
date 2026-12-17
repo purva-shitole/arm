@@ -14,7 +14,7 @@ class SquareTrajectoryAction(Node):
     def __init__(self):
         super().__init__('square_goal_node')
         
-        self._action_client = ActionClient(self, FollowJointTrajectory, '/joint_trajectory_controller/follow_joint_trajectory')
+        self._action_client = ActionClient(self, FollowJointTrajectory, '/arm_controller/follow_joint_trajectory')
         
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -65,7 +65,7 @@ class SquareTrajectoryAction(Node):
             hip_joint_net = del1 - del2
             lower_joint_net = -a1 + a2
             upper_joint_net = b1 - b2 - a1 + a2
-            self.path_points.append([hip_joint_net, lower_joint_net, upper_joint_net, 0.0])
+            self.path_points.append([hip_joint_net, lower_joint_net, upper_joint_net, 0.0, 0.0])
             current_index += 1
         return self.path_points
 
@@ -81,7 +81,7 @@ class SquareTrajectoryAction(Node):
             return
 
         goal_msg = FollowJointTrajectory.Goal()
-        goal_msg.trajectory.joint_names = ['hip_joint', 'lower_joint', 'upper_joint', 'ee_joint']
+        goal_msg.trajectory.joint_names = ['hip_joint', 'lower_link_joint', 'upper_link_joint', 'ee_joint', 'upper_gear2']
 
         point = JointTrajectoryPoint()
         point.positions = self.path_points[self.current_point_index]
@@ -121,7 +121,7 @@ def main(args=None):
     except KeyboardInterrupt:
         pass
     node.destroy_node()
-    rclpy.shutdown()
-
+    if rclpy.ok():
+        rclpy.shutdown()
 if __name__ == '__main__':
     main()

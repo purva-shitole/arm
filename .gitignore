@@ -1,0 +1,10 @@
+
+# colcon / ROS build artifacts
+**/build/
+**/install/
+**/log/
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+.vscode/

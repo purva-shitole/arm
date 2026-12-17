@@ -4,7 +4,7 @@ from rclpy.node import Node
 from std_msgs.msg import String
 import serial
 
-arduino_data = serial.Serial('/dev/ttyACM0',9600)
+arduino_data = serial.Serial('/dev/ttyUSB0',115200)
 
 class LedNode(Node):
     def __init__(self):

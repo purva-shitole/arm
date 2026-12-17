@@ -67,6 +67,8 @@ install(PROGRAMS
     src/ir_joystic.py
     src/test.py
     src/steps_input.py
+    src/last_coordinate.py
+    src/multiplegoal3.py
     DESTINATION lib/${PROJECT_NAME}
 )
 

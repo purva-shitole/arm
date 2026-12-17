@@ -45,14 +45,16 @@ class LedNode(Node):
             self.steps.append(m)
 
         if self.steps:
-            target_step=self.steps[0] 
-            mycmd=str(target_step)
+            target_step_1=self.steps[0]
+            target_step_2=self.steps[1] 
+            mycmd1=str(target_step_1)
+            mycmd2=str(target_step_2)
 
         
-        self.conn.sendall((mycmd+'\n').encode())
-        print(f'Sent:{mycmd}')
-          
-        
+        self.conn.sendall((mycmd1+'\n').encode())
+        print(f'Sent:{mycmd1}')
+        self.conn.sendall((mycmd2+'\n').encode())
+        print(f'Sent:{mycmd2}')
 
 
 def main(args=None):

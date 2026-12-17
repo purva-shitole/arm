@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import cv2
 import numpy as np
 import os
@@ -19,6 +20,8 @@ R1, P1, R2, P2, Q = data['R1'], data['P1'], data['R2'], data['P2'], data['Q']
 mapLx, mapLy = cv2.initUndistortRectifyMap(mtxL, distL, R1, P1, (640, 480), cv2.CV_32FC1)
 mapRx, mapRy = cv2.initUndistortRectifyMap(mtxR, distR, R2, P2, (640, 480), cv2.CV_32FC1)
 
+points_3d = None
+
 # --- 2. TUNER GUI SETUP ---
 def nothing(x): pass
 
@@ -30,24 +33,27 @@ cv2.createTrackbar('speckleWindowSize', 'Disp_Tuner', 100, 200, nothing)
 cv2.createTrackbar('speckleRange', 'Disp_Tuner', 2, 5, nothing)
 
 # --- 3. MOUSE CLICK FOR DISTANCE ---
+# --- 3. MOUSE CLICK FOR DISTANCE ---
 def get_depth(event, x, y, flags, param):
+    global points_3d, disparity # Add disparity here to read raw values
     if event == cv2.EVENT_LBUTTONDOWN:
-        # Re-project points to 3D space using the Q matrix
-        # This gives us (X, Y, Z) in mm
-        points_3d = cv2.reprojectImageTo3D(disparity, Q)
-        z = points_3d[y, x][2] # Get Z coordinate
-        
-        if np.isinf(z) or np.isnan(z) or z > 10000:
-            print(f"Coordinates ({x}, {y}): Depth unknown (noisy area)")
-        else:
-            print(f"Coordinates ({x}, {y}): Distance = {round(z/10.0, 2)} cm")
+        if points_3d is not None and disparity is not None:
+            raw_disp = disparity[y, x] # Read the actual pixel shift value
+            z = points_3d[y, x][2]
+            
+            print(f"--- Click Debug Log ---")
+            print(f"Pixel Coordinates: ({x}, {y})")
+            print(f"Raw Calculated Disparity: {raw_disp}") # IF THIS IS 0 OR NEGATIVE, IT IS INVALID
+            print(f"Interpreted Distance: {round(z/10.0, 2)} cm")
+            print(f"----------------------")
+
 
 cv2.namedWindow('Depth Map')
 cv2.setMouseCallback('Depth Map', get_depth)
 
 # --- 4. MAIN LOOP ---
-cam_left = cv2.VideoCapture(0)  # Logitech
-cam_right = cv2.VideoCapture(2) # Lenovo
+cam_left = cv2.VideoCapture(2)  # Logitech
+cam_right = cv2.VideoCapture(0) # Lenovo
 
 print("Tuning Instructions:")
 print("- Increase blockSize for smoother depth.")
@@ -55,6 +61,7 @@ print("- Ensure numDisparities covers the range of your object.")
 print("- Click on the Depth Map to see distance in cm!")
 
 while True:
+    
     if not cam_left.grab() or not cam_right.grab(): break
     retL, frameL = cam_left.retrieve()
     retR, frameR = cam_right.retrieve()
@@ -90,7 +97,8 @@ while True:
     grayL = cv2.cvtColor(rectL, cv2.COLOR_BGR2GRAY)
     grayR = cv2.cvtColor(rectR, cv2.COLOR_BGR2GRAY)
     disparity = stereo.compute(grayL, grayR).astype(np.float32) / 16.0
-
+    #Calculate the 3D Point Cloud array continuously using the scaled float disparity map
+    points_3d = cv2.reprojectImageTo3D(disparity, Q)
     # Normalize for visualization
     disp_vis = cv2.normalize(disparity, None, alpha=0, beta=255, norm_type=cv2.NORM_MINMAX, dtype=cv2.CV_8U)
     disp_color = cv2.applyColorMap(disp_vis, cv2.COLORMAP_JET)

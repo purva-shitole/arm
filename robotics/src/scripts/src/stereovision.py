@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import cv2
 import numpy as np
 import os
@@ -14,11 +15,10 @@ cam_logi = cv2.VideoCapture(0)
 def set_camera_params(cap, width, height):
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
-    if hasattr(cv2, 'CAP_PROP_AUTO_WHITE_BALANCE'):
-        cap.set(cv2.CAP_PROP_AUTO_WHITE_BALANCE, 0)
-    else:
-        cap.set(17, 0) 
-    cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1)
+    cap.set(cv2.CAP_PROP_AUTOFOCUS, 0)
+    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    cap.set(cv2.CAP_PROP_AUTO_WHITE_BALANCE, 0)
+    cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1)   # 1 = manual on V4L2
 
 set_camera_params(cam_lenovo, 640, 480)
 set_camera_params(cam_logi, 640, 480)
