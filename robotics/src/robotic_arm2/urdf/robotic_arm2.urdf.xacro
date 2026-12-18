@@ -1,281 +1,266 @@
-<?xml version="1.0" encoding="utf-8"?>
-<robot
-  name="robotic_arm2">
-  <link
-    name="base_link">
-    <inertial>
-      <origin
-        xyz="1.15909324548223E-06 0.0884355077405866 10.0362583911678624"
-        rpy="0 0 0" />
-      <mass
-        value="2.7493166964481" />
-      <inertia
-        ixx="0.0175214670658573"
-        ixy="-1.80325264438904E-08"
-        ixz="3.50814215812526E-08"
-        iyy="0.0133801819821144"
-        iyz="-5.43166204498016E-08"
-        izz="0.0308054524284854" />
-    </inertial>
-    <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/base_link.STL" />
-      </geometry>
-      <material
-        name="">
-        <color
-          rgba="1 0.949019607843137 0.909803921568627 1" />
-      </material>
-    </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/base_link.STL" />
-      </geometry>
-    </collision>
-  </link>
-
+<?xml version='1.0' encoding='UTF-8'?>
+<robot name="robotic_arm2">
   <link name="world"/>
   <joint name="world_to_base" type="fixed">
     <parent link="world"/>
     <child link="base_link"/>
   </joint>
-
-  <link
-    name="hip_Link">
+  <link name="base_link">
     <inertial>
-      <origin
-        xyz="-0.000513627887318582 -0.00105351311205938 0.0344399010630089"
-        rpy="0 0 0" />
-      <mass
-        value="0.382337679457287" />
-      <inertia
-        ixx="0.000245982967579194"
-        ixy="5.35147914680716E-05"
-        ixz="1.00212904222628E-07"
-        iyy="0.000216144768925203"
-        iyz="-1.31972601777054E-07"
-        izz="0.00020770484480145" />
+      <origin xyz="4.47814168001187E-17 0.0459469155359519 -0.0419" rpy="0 0 0"/>
+      <mass value="0.606741371964747"/>
+      <inertia ixx="0.00276163771782712" ixy="7.85335549680644E-19" ixz="5.36858035318731E-21" iyy="0.00341719414230358" iyz="2.20666896597515E-21" izz="0.00617792174807276"/>
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/hip_Link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/base_link.STL"/>
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      <material name="">
+        <color rgba="0.776470588235294 0.756862745098039 0.737254901960784 1"/>
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/hip_Link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/base_link.STL"/>
       </geometry>
     </collision>
   </link>
-  <joint
-    name="hip_joint"
-    type="continuous">
-    <origin
-      xyz="0 0 0.0319999999999987"
-      rpy="0 0 0" />
-    <parent
-      link="base_link" />
-    <child
-      link="hip_Link" />
-    <axis
-      xyz="0 0 -1" />
-  </joint>
-  <link
-    name="lower_Link">
+  <link name="hip_link">
     <inertial>
-      <origin
-        xyz="-0.015123418081975 0.085955754844885 0.0846365173978599"
-        rpy="0 0 0" />
-      <mass
-        value="0.24337111478036" />
-      <inertia
-        ixx="0.00156101718518804"
-        ixy="-2.33789017887164E-15"
-        ixz="-2.13912689874981E-15"
-        iyy="0.000771564597865987"
-        iyz="-0.000733865575904376"
-        izz="0.000794266701042059" />
+      <origin xyz="0.00010146197221769 -0.0001451321409683 -0.0216522542509672" rpy="0 0 0"/>
+      <mass value="0.163048877729127"/>
+      <inertia ixx="0.000179894308317113" ixy="-5.27546567722397E-05" ixz="-1.28118626529112E-07" iyy="0.000185980236792345" iyz="-1.20726504649422E-07" izz="0.000162608007946548"/>
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/lower_Link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/hip_link.STL"/>
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.866666666666667 0.909803921568627 1 1" />
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1"/>
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/lower_Link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/hip_link.STL"/>
       </geometry>
     </collision>
   </link>
-  <joint
-    name="lower_joint"
-    type="revolute">
-    <origin
-      xyz="0.0161273426840188 0.0122462777182421 0.0500000000000013"
-      rpy="0 0 0.649457517554111" />
-    <parent
-      link="hip_Link" />
-    <child
-      link="lower_Link" />
-    <axis
-      xyz="1 0 0" />
-    <limit
-      lower="-1.5"
-      upper="1.5"
-      effort="30.0"
-      velocity="30" />
+  <joint name="hip_joint" type="revolute">
+    <origin xyz="0 0 -0.0054" rpy="3.14159265358979 0 3.14159265358979"/>
+    <parent link="base_link"/>
+    <child link="hip_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="30" velocity="30"/>
   </joint>
-  <link
-    name="upper_Link">
+  <link name="lower_link">
     <inertial>
-      <origin
-        xyz="-0.0104976114512635 0.0717279817285477 -0.0618042676777676"
-        rpy="0 0 0" />
-      <mass
-        value="0.22039407966535" />
-      <inertia
-        ixx="0.00212317264402061"
-        ixy="-3.11395186778611E-15"
-        ixz="4.56798310578178E-15"
-        iyy="0.000909177790051521"
-        iyz="0.001021426670696"
-        izz="0.00121450149644974" />
+      <origin xyz="0.0366555958008537 -0.0412768754150503 0.109705588979376" rpy="0 0 0"/>
+      <mass value="0.239891813318054"/>
+      <inertia ixx="0.00138175766157283" ixy="0.000169199273680435" ixz="-0.000427611516486108" iyy="0.00140127697809848" iyz="0.000403657040031461" izz="0.000343636177787595"/>
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/upper_Link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/lower_link.STL"/>
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.866666666666667 0.909803921568627 1 1" />
+      <material name="">
+        <color rgba="0.866666666666667 0.909803921568627 1 1"/>
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/upper_Link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/lower_link.STL"/>
       </geometry>
     </collision>
   </link>
-  <joint
-    name="upper_joint"
-    type="revolute">
-    <origin
-      xyz="-0.00475000000000347 0.178138432014881 0.17540438717225"
-      rpy="0 0 0" />
-    <parent
-      link="lower_Link" />
-    <child
-      link="upper_Link" />
-    <axis
-      xyz="-1 0 0" />
-    <limit
-      lower="-1.5"
-      upper="1.5"
-      effort="30.0"
-      velocity="30" />
+  <joint name="lower_link_joint" type="revolute">
+    <origin xyz="0 0 -0.05" rpy="3.14159265358979 0 3.14159265358979"/>
+    <parent link="hip_link"/>
+    <child link="lower_link"/>
+    <axis xyz="-0.686445291182574 -0.727181450680139 0"/>
+    <limit lower="-1.83" upper="1.17" effort="30" velocity="30"/>
   </joint>
-  <link
-    name="ee_link">
+  <link name="upper_link">
     <inertial>
-      <origin
-        xyz="-0.021456287908392 0.0081992506998193 -0.0034369367748079"
-        rpy="0 0 0" />
-      <mass
-        value="0.0370824912380431" />
-      <inertia
-        ixx="1.76918373139757E-05"
-        ixy="-2.01399648095474E-06"
-        ixz="9.28978557849881E-08"
-        iyy="1.88147796512289E-05"
-        iyz="-1.22338852865993E-07"
-        izz="1.67228264852623E-05" />
+      <origin xyz="0.0690716881885805 -0.0421026083928733 0.051069784993026" rpy="0 0 0"/>
+      <mass value="0.2215425930391"/>
+      <inertia ixx="0.00133702147066496" ixy="0.00074212265067528" ixz="-0.000684348392965098" iyy="0.00142263488143148" iyz="0.000646011709238519" izz="0.00148724628930711"/>
     </inertial>
     <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/ee_link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/upper_link.STL"/>
       </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      <material name="">
+        <color rgba="0.866666666666667 0.909803921568627 1 1"/>
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://robotic_arm2/meshes/ee_link.STL" />
+        <mesh filename="package://robotic_arm2/meshes/upper_link.STL"/>
       </geometry>
     </collision>
   </link>
-  <joint
-    name="ee_joint"
-    type="revolute">
-    <origin
-      xyz="0.00850000000000075 0.189391919187081 -0.163189156951788"
-      rpy="0 0 -0.649457517554112" />
-    <parent
-      link="upper_Link" />
-    <child
-      link="ee_link" />
-    <axis
-      xyz="-0.796411984395922 -0.604754455221745 0" />
-    <limit
-      lower="-1.0"
-      upper="1.0"
-      effort="30.0"
-      velocity="30" />
+  <joint name="upper_link_joint" type="revolute">
+    <origin xyz="0.0665332494956525 -0.0927161125595069 0.223495216379898" rpy="0 0 0"/>
+    <parent link="lower_link"/>
+    <child link="upper_link"/>
+    <axis xyz="0.686445291182575 0.727181450680138 0"/>
+    <limit lower="-0.54" upper="2.46" effort="30" velocity="30"/>
   </joint>
-
+  <link name="ee_link">
+    <inertial>
+      <origin xyz="0.0664173384101824 -0.0329329914912485 0.00195222910390686" rpy="0 0 0"/>
+      <mass value="0.1990726531863"/>
+      <inertia ixx="0.000110606157106931" ixy="-2.54800144422733E-05" ixz="-5.58444526602543E-06" iyy="0.000117430880325062" iyz="8.71188372158228E-07" izz="0.00013412601668693"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/ee_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/ee_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ee_joint" type="revolute">
+    <origin xyz="0.151200863117169 -0.145824840555806 0.135567242957791" rpy="0 0 0"/>
+    <parent link="upper_link"/>
+    <child link="ee_link"/>
+    <axis xyz="0.686445291182574 0.727181450680139 0"/>
+    <limit lower="-1.0" upper="1.0" effort="30" velocity="30"/>
+  </joint>
+  <link name="upper_gear_2">
+    <inertial>
+      <origin xyz="0.0752862795043241 -0.0462743519887766 0.0102499902169189" rpy="0 0 0"/>
+      <mass value="0.0189954696028352"/>
+      <inertia ixx="1.1707268353476E-05" ixy="1.17018078854033E-05" ixz="-2.14820853096885E-06" iyy="1.42769778032587E-05" iyz="1.92866384925458E-06" izz="2.52526168075096E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/upper_gear_2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 0.780392156862745 0.658823529411765 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/upper_gear_2.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="upper_gear2" type="revolute">
+    <origin xyz="0.093576 -0.047589 0.031066" rpy="0 0 0"/>
+    <parent link="ee_link"/>
+    <child link="upper_gear_2"/>
+    <axis xyz="-0.085527 0.0808 0.99305"/>
+    <limit lower="-3.14" upper="3.14" effort="5" velocity="5"/>
+  </joint>
+  <link name="lower_gear_2">
+    <inertial>
+      <origin xyz="0.0217787584308323 -0.0172327053207922 0.0056600795065086" rpy="0 0 0"/>
+      <mass value="0.00616030167125305"/>
+      <inertia ixx="8.1712038666346E-07" ixy="5.26703928051478E-07" ixz="-1.0232697995858E-07" iyy="7.33771880747196E-07" iyz="1.08315319173089E-07" izz="1.48997314377753E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/lower_gear_2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/lower_gear_2.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lower_gear2" type="revolute">
+    <origin xyz="0.09681 -0.050505 -0.0056774" rpy="0 0 0"/>
+    <parent link="ee_link"/>
+    <child link="lower_gear_2"/>
+    <axis xyz="0.085527 -0.0808 -0.99305"/>
+    <limit lower="-3.14" upper="3.14" effort="5" velocity="5"/>
+    <mimic joint="upper_gear2" multiplier="1" offset="0"/>
+  </joint>
+  <link name="upper_gear_1">
+    <inertial>
+      <origin xyz="0.043970860899694 -0.074974854677288 0.00988617421982474" rpy="0 0 0"/>
+      <mass value="0.0189954695932943"/>
+      <inertia ixx="1.3638711192497E-05" ixy="1.16156978163677E-05" ixz="-1.97479731678167E-06" iyy="1.23427851659601E-05" iyz="2.07855427320425E-06" izz="2.52553668657021E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/upper_gear_1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 0.780392156862745 0.658823529411765 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/upper_gear_1.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="upper_gear1" type="revolute">
+    <origin xyz="0.075182 -0.067075 0.031066" rpy="0 0 0"/>
+    <parent link="ee_link"/>
+    <child link="upper_gear_1"/>
+    <axis xyz="0.085527 -0.0808 -0.99305"/>
+    <limit lower="-3.14" upper="3.14" effort="5" velocity="5"/>
+  </joint>
+  <link name="lower_gear_1">
+    <inertial>
+      <origin xyz="0.020389011631928 -0.0197065994021255 0.00574154652525949" rpy="0 0 0"/>
+      <mass value="0.0061603017230501"/>
+      <inertia ixx="6.49961928786079E-07" ixy="5.49516745671665E-07" ixz="-1.18584278902854E-07" iyy="9.01382192603143E-07" iyz="9.66489276612758E-08" izz="1.48952130324039E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/lower_gear_1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm2/meshes/lower_gear_1.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lower_gear1" type="revolute">
+    <origin xyz="0.078347 -0.070063 -0.0056774" rpy="0 0 0"/>
+    <parent link="ee_link"/>
+    <child link="lower_gear_1"/>
+    <axis xyz="-0.085527 0.0808 0.99305"/>
+    <limit lower="-3.14" upper="3.14" effort="5" velocity="5"/>
+    <mimic joint="upper_gear1" multiplier="1" offset="0"/>
+  </joint>
   <ros2_control name="Robo_arm" type="system">
     <hardware>
       <plugin>gz_ros2_control/GazeboSimSystem</plugin>
@@ -285,12 +270,12 @@
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
-    <joint name="lower_joint">
+    <joint name="lower_link_joint">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
-    <joint name="upper_joint">
+    <joint name="upper_link_joint">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
@@ -300,44 +285,20 @@
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
+    <joint name="upper_gear2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="upper_gear1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
   </ros2_control>
-
-  <transmission name="hip_joint_trans">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="hip_joint"/>
-    <actuator name="hip_motor">
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="lower_joint_trans">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="lower_joint"/>
-    <actuator name="lower_motor">
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="upper_joint_trans">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="upper_joint"/>
-    <actuator name="upper_motor">
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="ee_joint_trans">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="ee_joint"/>
-    <actuator name="ee_motor">
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
-
   <gazebo>
     <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-          <parameters>$(find robotic_arm2)/config/joint_names_robotic_arm2.yaml</parameters>
+      <parameters>$(find robotic_arm2)/config/joint_names_robotic_arm2.yaml</parameters>
     </plugin>
   </gazebo>
-
 </robot>

@@ -1,7 +1,7 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, TimerAction, LogInfo
+from launch.actions import IncludeLaunchDescription, TimerAction, LogInfo, AppendEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command
 from launch_ros.actions import Node
@@ -22,6 +22,11 @@ def generate_launch_description():
         Command(['xacro ', xacro_file]),
         value_type=str
     )
+
+    # Lets Gazebo resolve model://robotic_arm2/... mesh paths
+    resource_dir = os.path.dirname(pkg_share)
+    set_ign_path = AppendEnvironmentVariable('IGN_GAZEBO_RESOURCE_PATH', resource_dir)
+    set_gz_path = AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_dir)
 
     info = LogInfo(
         msg='[sim.launch] Ignition Gazebo (default world) + Robotic Arm (POSITION control)'
@@ -75,7 +80,7 @@ def generate_launch_description():
     # Joint State Broadcaster
     # -------------------------------------------------
     spawn_jsb = TimerAction(
-        period=6.0,
+        period=8.0,
         actions=[
             Node(
                 package='controller_manager',
@@ -126,7 +131,7 @@ def generate_launch_description():
     # Joint Trajectory Controller Spawner
     # -------------------------------------------------
     spawn_joint_trajectory_controller = TimerAction(
-        period=9.0, # Spawning slightly after the others
+        period=10.0,
         actions=[
             Node(
                 package='controller_manager',
@@ -150,7 +155,17 @@ def generate_launch_description():
     #     output="screen",
     # )
 
+    clock_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
+        output='screen'
+    )
+
     return LaunchDescription([
+        clock_bridge,
+        set_ign_path,
+        set_gz_path,
         info,
         gazebo,
         robot_state_publisher,
